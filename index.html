@@ -1,1 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rencana Usaha — Booth Mikro Kopi Senja</title>
+<style>
+  :root{
+    --hijau:#0f7b5f; --hijau-muda:#e6f4ef; --kuning:#f5b301;
+    --gelap:#12211c; --abu:#6b7c76; --putih:#fff; --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--gelap);background:#fff;line-height:1.6;}
+  a{text-decoration:none;color:inherit;}
+  .container{max-width:1080px;margin:0 auto;padding:0 24px;}
 
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e8efec;}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;}
+  .logo-icon{width:38px;height:38px;border-radius:12px;background:var(--hijau);display:grid;place-items:center;color:#fff;}
+  .nav-links{display:flex;gap:26px;font-size:.92rem;font-weight:500;color:var(--abu);}
+  .nav-links a:hover{color:var(--hijau);}
+  .btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:600;font-size:.95rem;transition:.2s;border:none;cursor:pointer;}
+  .btn-primary{background:var(--hijau);color:#fff;}
+  .btn-primary:hover{background:#0b5f49;}
+  .btn-outline{background:transparent;color:var(--hijau);border:1.5px solid var(--hijau);}
+  .btn-outline:hover{background:var(--hijau-muda);}
+
+  .page-head{padding:56px 0 32px;background:radial-gradient(800px 360px at 85% -10%,#d8f0e8 0%,transparent 60%);}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--hijau-muda);color:var(--hijau);padding:7px 16px;border-radius:999px;font-size:.82rem;font-weight:600;margin-bottom:16px;}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--kuning);}
+  h1{font-size:2.4rem;letter-spacing:-1.2px;font-weight:800;margin-bottom:10px;}
+  .page-head p{color:var(--abu);max-width:560px;}
+
+  section{padding:48px 0;}
+  .section-head{margin-bottom:28px;}
+  .section-head h2{font-size:1.6rem;letter-spacing:-.8px;font-weight:800;margin-bottom:6px;}
+  .section-head p{color:var(--abu);font-size:.95rem;}
+
+  .table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid #e8efec;}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px;}
+  th,td{padding:12px 16px;text-align:left;}
+  thead{background:var(--hijau-muda);}
+  thead th{color:var(--hijau);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;}
+  tbody tr{border-top:1px solid #eef5f2;}
+  tbody tr:hover{background:#fafdfc;}
+  td b{color:var(--hijau);}
+  .total-row{background:#f8fbfa;font-weight:700;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .card{background:#fff;border:1px solid #e8efec;border-radius:var(--radius);padding:24px;}
+  .card h3{font-size:1.05rem;margin-bottom:6px;}
+  .card p{font-size:.9rem;color:var(--abu);}
+  .card ul{margin-top:10px;padding-left:18px;font-size:.88rem;color:var(--abu);}
+  .card li{margin-bottom:5px;}
+
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .menu-item{background:#fff;border:1px solid #e8efec;border-radius:14px;padding:18px;text-align:center;transition:.2s;}
+  .menu-item:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(15,123,95,.3);}
+  .menu-emoji{font-size:2rem;margin-bottom:8px;}
+  .menu-item h4{font-size:.95rem;margin-bottom:4px;}
+  .menu-item .price{font-size:.88rem;color:var(--hijau);font-weight:700;}
+
+  .note{margin-top:16px;font-size:.82rem;color:var(--abu);background:#fdf8e8;border-left:3px solid var(--kuning);padding:12px 16px;border-radius:0 10px 10px 0;}
+
+  .cta-banner{background:linear-gradient(135deg,var(--hijau),#0b5f49);border-radius:22px;padding:40px 36px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+  .cta-banner h2{font-size:1.5rem;margin-bottom:6px;}
+  .cta-banner p{opacity:.85;font-size:.92rem;max-width:400px;}
+  .cta-banner .btn{background:#fff;color:var(--hijau);}
+
+  footer{background:var(--gelap);color:#c9d6d1;padding:36px 0 20px;margin-top:20px;font-size:.85rem;text-align:center;}
+
+  @media(max-width:800px){
+    h1{font-size:1.9rem;}
+    .grid-2,.menu-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+  }
+  @media(max-width:560px){
+    .grid-2,.menu-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="index.html" class="logo"><span class="logo-icon">🏪</span> BoothBersama</a>
+    <nav class="nav-links">
+      <a href="#aset">Aset</a>
+      <a href="#bahan">Bahan Baku</a>
+      <a href="#menu">Menu</a>
+      <a href="#opex">Biaya Operasional</a>
+    </nav>
+    <a href="pertemuan-investor.html" class="btn btn-primary">Pertemuan Investor</a>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="container">
+    <div class="badge"><span class="dot"></span> Rencana Usaha · Booth Mikro</div>
+    <h1>Rencana Usaha Kopi Senja</h1>
+    <p>Rincian aset booth, kebutuhan bahan baku, menu andalan, dan biaya operasional bulanan untuk klaster mikro 8 investor.</p>
+  </div>
+</div>
+
+<!-- ASET BOOTH -->
+<section id="aset">
+  <div class="container">
+    <div class="section-head">
+      <h2>1. Aset Booth</h2>
+      <p>Investasi awal untuk membangun booth mikro siap operasi.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Aset</th><th>Jumlah</th><th>Harga Satuan</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr><td>Booth container/gerobak custom</td><td>1 unit</td><td>Rp4.500.000</td><td>Rp4.500.000</td></tr>
+          <tr><td>Mesin espresso manual</td><td>1 unit</td><td>Rp2.200.000</td><td>Rp2.200.000</td></tr>
+          <tr><td>Grinder kopi</td><td>1 unit</td><td>Rp850.000</td><td>Rp850.000</td></tr>
+          <tr><td>Meja & kursi bar</td><td>1 set</td><td>Rp700.000</td><td>Rp700.000</td></tr>
+          <tr><td>Peralatan seduh (kettle, dripper, gelas)</td><td>1 set</td><td>Rp600.000</td><td>Rp600.000</td></tr>
+          <tr><td>Kulkas mini</td><td>1 unit</td><td>Rp900.000</td><td>Rp900.000</td></tr>
+          <tr><td>Signage & dekorasi</td><td>1 set</td><td>Rp450.000</td><td>Rp450.000</td></tr>
+          <tr><td>Perlengkapan kecil (toples, sendok, dll)</td><td>1 set</td><td>Rp300.000</td><td>Rp300.000</td></tr>
+          <tr><td>Listrik & instalasi awal</td><td>—</td><td>Rp300.000</td><td>Rp300.000</td></tr>
+          <tr class="total-row"><td colspan="3">Total Aset Booth</td><td>Rp10.800.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">Total aset Rp10.800.000 sesuai dengan modal booth dari 8 investor (Rp12.000.000 dikurangi cadangan Rp1.200.000).</div>
+  </div>
+</section>
+
+<!-- BAHAN BAKU -->
+<section id="bahan" style="background:#f8fbfa;">
+  <div class="container">
+    <div class="section-head">
+      <h2>2. Bahan Baku & Stok Awal</h2>
+      <p>Kebutuhan bahan baku untuk operasional bulan pertama.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Bahan</th><th>Volume</th><th>Estimasi Biaya</th></tr></thead>
+        <tbody>
+          <tr><td>Biji kopi robusta & arabika</td><td>10 kg</td><td>Rp1.200.000</td></tr>
+          <tr><td>Susu UHT & kental manis</td><td>30 liter</td><td>Rp450.000</td></tr>
+          <tr><td>Gula, sirup, dan pemanis</td><td>1 set</td><td>Rp250.000</td></tr>
+          <tr><td>Gelas plastik, cup, tutup</td><td>500 pcs</td><td>Rp350.000</td></tr>
+          <tr><td>Sedotan & kantong</td><td>1 set</td><td>Rp100.000</td></tr>
+          <tr><td>Es batu</td><td>50 kg</td><td>Rp150.000</td></tr>
+          <tr><td>Topping & tambahan (boba, whipped cream)</td><td>1 set</td><td>Rp200.000</td></tr>
+          <tr class="total-row"><td colspan="2">Total Stok Awal</td><td>Rp2.700.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">Stok awal Rp2.700.000 diambil dari cadangan dan siklus penjualan bulan pertama. Setelah berjalan, pembelian bahan baku menggunakan arus kas penjualan harian.</div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="section-head">
+      <h2>3. Menu Andalan</h2>
+      <p>Menu sederhana, fokus pada kopi dan minuman kekinian dengan margin sehat.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="menu-emoji">☕</div><h4>Kopi Susu Senja</h4><div class="price">Rp15.000</div></div>
+      <div class="menu-item"><div class="menu-emoji">🥤</div><h4>Es Kopi Gula Aren</h4><div class="price">Rp18.000</div></div>
+      <div class="menu-item"><div class="menu-emoji">🍫</div><h4>Mocha Latte</h4><div class="price">Rp20.000</div></div>
+      <div class="menu-item"><div class="menu-emoji">🧋</div><h4>Boba Coffee</h4><div class="price">Rp22.000</div></div>
+      <div class="menu-item"><div class="menu-emoji">🍵</div><h4>Matcha Latte</h4><div class="price">Rp20.000</div></div>
+      <div class="menu-item"><div class="menu-emoji">🫖</div><h4>Americano</h4><div class="price">Rp12.000</div></div>
+    </div>
+    <div class="note">Harga jual rata-rata Rp18.000 dengan HPP rata-rata Rp7.000 → margin kotor ±61%. Target penjualan 15–20 cup/hari.</div>
+  </div>
+</section>
+
+<!-- BIAYA OPERASIONAL -->
+<section id="opex" style="background:#f8fbfa;">
+  <div class="container">
+    <div class="section-head">
+      <h2>4. Biaya Operasional Bulanan</h2>
+      <p>Estimasi biaya rutin untuk menjaga booth tetap beroperasi.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Komponen</th><th>Estimasi / Bulan</th></tr></thead>
+        <tbody>
+          <tr><td>Listrik & air</td><td>Rp300.000</td></tr>
+          <tr><td>Sewa lokasi (bagi hasil atau sewa tetap)</td><td>Rp500.000</td></tr>
+          <tr><td>Gaji pengelola (dari porsi 20%)</td><td>Rp360.000</td></tr>
+          <tr><td>Perawatan & kebersihan</td><td>Rp150.000</td></tr>
+          <tr><td>Promosi & konten media sosial</td><td>Rp200.000</td></tr>
+          <tr><td>Cadangan operasional (10%)</td><td>Rp180.000</td></tr>
+          <tr class="total-row"><td>Total Biaya Operasional</td><td>Rp1.690.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-2" style="margin-top:24px;">
+      <div class="card">
+        <h3>📈 Proyeksi Pendapatan</h3>
+        <p>15 cup/hari × Rp18.000 × 30 hari = <b>Rp8.100.000/bulan</b></p>
+        <ul>
+          <li>HPP 39% → Rp3.160.000</li>
+          <li>Laba kotor → Rp4.940.000</li>
+          <li>Biaya operasional → Rp1.690.000</li>
+          <li><b>Laba bersih ± Rp1.800.000/bulan</b></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>⚖️ Titik Impas (BEP)</h3>
+        <p>Dengan laba bersih Rp1,8 juta/bulan, modal booth Rp10,8 juta terbayar dalam <b>±6 bulan</b>.</p>
+        <ul>
+          <li>BEP unit: ±9 cup/hari</li>
+          <li>BEP rupiah: ±Rp4.800.000/bulan</li>
+          <li>Margin keamanan: 40%</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Lihat jadwal pertemuan investor</h2>
+        <p>Rencana usaha ini dibahas bersama 8 investor dalam pertemuan rutin bulanan.</p>
+      </div>
+      <a href="pertemuan-investor.html" class="btn">Buka Halaman Pertemuan →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 BoothBersama · Rencana Usaha Kopi Senja · Klaster Mikro 8 Investor
+  </div>
+</footer>
+
+</body>
+</html>
